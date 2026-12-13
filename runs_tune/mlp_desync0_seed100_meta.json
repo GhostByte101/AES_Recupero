@@ -18,8 +18,8 @@
     "save_ckpt": false,
     "out": "runs_tune"
   },
-  "train_seconds": 300.1786398887634,
-  "git": "baed4a022500061fc9a598b6913556d30a3dbe8e",
+  "train_seconds": 193.98324418067932,
+  "git": "c0fce9f431c0d3f1245daf61ba147e66bfd4b3b9",
   "machine": "DESKTOP-GRM7ONA",
-  "timestamp": "2026-12-13 23:38:17"
+  "timestamp": "2026-12-14 01:20:17"
 }
