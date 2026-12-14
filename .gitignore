@@ -3,4 +3,5 @@ venv/
 .venv/
 __pycache__/
 runs/
+runs_tune/
 "@ | Set-Content .gitignore
