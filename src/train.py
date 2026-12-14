@@ -5,11 +5,11 @@ Examples:
   python train.py --file data/ASCAD.h5 --desync 0 --model cnn --seed 0
   python train.py --file data/ASCAD.h5 --desync 0 --model cnn_improved --seed 0
   # ablations (give them a --tag so file names differ):
-  python train.py --file data/ASCAD_desync50.h5 --desync 50 --model cnn_improved --augment off --pool global --tag _noaug
-  python train.py --file data/ASCAD_desync50.h5 --desync 50 --model cnn_improved --augment on --pool flatten --tag _flatten
+  python train.py --file data/ASCAD_desync50.h5 --desync 50 --model cnn_improved --pool global --tag _global
+  python train.py --file data/ASCAD_desync50.h5 --desync 50 --model cnn_improved --max_shift 50 --tag _shift50
 
-Defaults: MLP 200 epochs / batch 100; CNNs 75 epochs / batch 200; RMSprop lr 1e-5.
-cnn = flatten, no augmentation. cnn_improved = global pooling + shift augmentation.
+Defaults: MLP 200 epochs / batch 100; CNNs 100 epochs / batch 200; RMSprop lr 1e-5.
+cnn = flatten, no augmentation. cnn_improved = flatten + random shift augmentation (+-10 samples).
 Best epoch is chosen on VALIDATION loss only. The attack set is used once, at the end."""
 import argparse, json, time
 import numpy as np
@@ -28,11 +28,14 @@ p.add_argument("--batch", type=int, default=None)
 p.add_argument("--lr", type=float, default=1e-5)
 p.add_argument("--augment", choices=["auto", "on", "off"], default="auto")
 p.add_argument("--pool", choices=["auto", "flatten", "global"], default="auto")
-p.add_argument("--max_shift", type=int, default=50)
+p.add_argument("--max_shift", type=int, default=10)
 p.add_argument("--init", choices=["keras", "torch"], default="keras",
                help="keras = Glorot-uniform weights + zero bias (what the ASCAD paper's Keras models used)")
 p.add_argument("--rms_alpha", type=float, default=0.9, help="Keras RMSprop rho (PyTorch default is 0.99)")
 p.add_argument("--rms_eps", type=float, default=1e-7, help="Keras RMSprop epsilon (PyTorch default is 1e-8)")
+p.add_argument("--realign", choices=["none", "left", "right"], default="none",
+               help="DIAGNOSTIC ONLY: undo the artificial desync using the ground-truth metadata (an attacker "
+                    "does not have it). Never use for reported attack results.")
 p.add_argument("--select", choices=["ge", "loss"], default="ge",
                help="best-epoch rule, VALIDATION data only: ge = mean rank curve on validation traces, loss = val loss")
 p.add_argument("--tag", default="")
@@ -41,13 +44,13 @@ p.add_argument("--out", default="runs")
 a = p.parse_args()
 
 if a.epochs is None:
-    a.epochs = 200 if a.model == "mlp" else 75
+    a.epochs = 200 if a.model == "mlp" else 100    # CNN on desync50 only took off after ~45 epochs (50 was too short)
 if a.batch is None:
     a.batch = 100 if a.model == "mlp" else 200
 if a.augment == "auto":
     a.augment = "on" if a.model == "cnn_improved" else "off"
 if a.pool == "auto":
-    a.pool = "global" if a.model == "cnn_improved" else "flatten"
+    a.pool = "flatten"                              # global pooling collapsed on desync50 (kept as an ablation)
 
 torch.manual_seed(a.seed); np.random.seed(a.seed)
 if torch.cuda.is_available():
@@ -56,7 +59,28 @@ dev = "cuda" if torch.cuda.is_available() else "cpu"
 name = f"{a.model}_desync{a.desync}_seed{a.seed}{a.tag}"
 print(f"== {name} | device {dev} | epochs {a.epochs} batch {a.batch} augment {a.augment} pool {a.pool}")
 
-d = standardize(load_ascad(a.file))
+d = load_ascad(a.file)
+if a.realign != "none":
+    import h5py
+    with h5py.File(a.file, "r") as f_:
+        dp = f_["Profiling_traces/metadata"][:]["desync"].ravel().astype(int)
+        da = f_["Attack_traces/metadata"][:]["desync"].ravel().astype(int)
+
+    def realign(X, sh):                      # RAW values; gap filled with each trace's own mean
+        out = np.repeat(X.mean(1, keepdims=True), X.shape[1], axis=1)
+        L = X.shape[1]
+        for i, s in enumerate(sh):
+            if a.realign == "left":
+                out[i, :L - s] = X[i, s:]
+            else:
+                out[i, s:] = X[i, :L - s]
+        return out
+
+    d["X_train"] = realign(d["X_train"], dp[:len(d["X_train"])])
+    d["X_val"] = realign(d["X_val"], dp[len(d["X_train"]):len(d["X_train"]) + len(d["X_val"])])
+    d["X_att"] = realign(d["X_att"], da)
+    print("!! DIAGNOSTIC ONLY: traces realigned with ground-truth desync metadata (not a valid attack)")
+d = standardize(d)     # mean/std fitted on training traces only, AFTER any realignment
 T = lambda x, dt=torch.float32: torch.tensor(x, dtype=dt, device=dev)
 Xtr, ytr = T(d["X_train"]), T(d["y_train"], torch.long)
 Xva, yva = T(d["X_val"]), T(d["y_val"], torch.long)

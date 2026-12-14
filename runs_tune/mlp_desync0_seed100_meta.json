@@ -1,6 +1,6 @@
 {
   "config": {
-    "file": "data/ASCAD.h5",
+    "file": "..\\data\\ASCAD.h5",
     "desync": 0,
     "model": "mlp",
     "seed": 100,
@@ -16,10 +16,10 @@
     "select": "ge",
     "tag": "",
     "save_ckpt": false,
-    "out": "runs_tune"
+    "out": "..\\runs_tune"
   },
-  "train_seconds": 300.1786398887634,
-  "git": "baed4a022500061fc9a598b6913556d30a3dbe8e",
-  "machine": "DESKTOP-GRM7ONA",
-  "timestamp": "2026-12-13 23:38:17"
+  "train_seconds": 317.40083622932434,
+  "git": "c0fce9f431c0d3f1245daf61ba147e66bfd4b3b9",
+  "machine": "Fatima",
+  "timestamp": "2026-12-14 01:53:54"
 }

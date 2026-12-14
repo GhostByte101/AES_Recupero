@@ -1,0 +1,25 @@
+{
+  "config": {
+    "file": "..\\data\\ASCAD_desync50.h5",
+    "desync": 50,
+    "model": "mlp",
+    "seed": 1,
+    "epochs": 200,
+    "batch": 100,
+    "lr": 1e-05,
+    "augment": "off",
+    "pool": "flatten",
+    "max_shift": 50,
+    "init": "keras",
+    "rms_alpha": 0.9,
+    "rms_eps": 1e-07,
+    "select": "ge",
+    "tag": "",
+    "save_ckpt": false,
+    "out": "..\\runs"
+  },
+  "train_seconds": 385.4732971191406,
+  "git": "c0fce9f431c0d3f1245daf61ba147e66bfd4b3b9",
+  "machine": "Fatima",
+  "timestamp": "2026-12-14 02:07:46"
+}
