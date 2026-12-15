@@ -2,6 +2,6 @@
 venv/
 .venv/
 __pycache__/
-runs/
+runs_old/
 runs_tune/
 "@ | Set-Content .gitignore
