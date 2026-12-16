@@ -72,17 +72,23 @@ AES_Recupero/
 │   ├── utils.py          # ASCAD HDF5 loader, S-box, training-only standardization, run saving
 │   ├── ge.py             # Guessing entropy curve, key ranking, and self-test
 │   ├── models.py         # MLP, Standard/Improved CNN (flatten & global), random_shift augmentation
-│   ├── train.py          # Frozen training script (fp32, Keras init, valGE checkpointing)
-│   ├── run_queue.py      # Resumable seed-by-seed job runner for grid & ablation experiments
-│   ├── check_data.py     # Dataset shape, label, and key-byte integrity check
-│   ├── timing_test.py    # GPU throughput and VRAM benchmark
-│   └── train_mlp.py      # Early Milestone-1 MLP script (superseded by train.py)
-├── data/                 # ASCAD HDF5 files (gitignored; download separately)
-├── runs/                 # Per-run outputs (*_logp.npy, *_meta.json, *_ge.npy, *_history.json)
-├── results/              # Aggregated CSV tables and plots
-├── report/               # Final report and presentation assets
-├── requirements.txt      # Pinned environment packages
-└── context.md            # Hardware verification & setup notes
+│   ├── train.py           # Frozen training script (fp32, Keras init, valGE checkpointing)
+│   ├── run_queue.py       # Resumable seed-by-seed job runner for grid & ablation experiments
+│   ├── snr_analysis.py    # Signal-to-noise ratio (SNR) analysis for mask & masked S-box peaks
+│   ├── template_attack.py # Plain (PCA 10/50) and extended (mask-aware) template attacks
+│   ├── cpa2.py            # Second-order correlation power analysis (2nd-order CPA)
+│   ├── classical_table.py # Classical attack summary table generator
+│   ├── aggregate.py       # Multi-seed aggregation into results/summary.csv & per_run.csv
+│   ├── plots.py           # GE curves, traces-to-GE0 bar chart, and seed-variance plots
+│   ├── check_data.py      # Dataset shape, label, and key-byte integrity check
+│   ├── timing_test.py     # GPU throughput and VRAM benchmark
+│   └── train_mlp.py       # Early Milestone-1 MLP script (superseded by train.py)
+├── data/                  # ASCAD HDF5 files (gitignored; download separately)
+├── runs/                  # Per-run outputs (*_logp.npy, *_meta.json, *_ge.npy, *_history.json)
+├── results/               # Aggregated CSVs (summary, per_run, classical_results) and PNG plots
+├── report/                # Final report and presentation assets
+├── requirements.txt       # Pinned environment packages
+└── context.md             # Hardware verification & setup notes
 ```
 
 ---
@@ -141,3 +147,35 @@ python src/run_queue.py --desync 50 100 --ablations_only --seeds 0 1 --abl_seeds
 - **Hardware and nondeterminism:** Each 5-seed block ran on one laptop GPU (GTX 1050, GTX 1660 Ti, or RTX 4050) so within-block seed variance is not mixed across hardware, while model-to-model comparisons within a desync level cross machines (logged in each `*_meta.json`). GPU training is not bit-for-bit repeatable, so seed spread includes hardware noise.
 - **Ablation sample size:** Ablations (`_global`, `_shift50`) use 2 seeds per desync level, which is sufficient to show global-pooling failure vs. recovery, but too small to separate `±10` and `±50` shift magnitudes statistically.
 - **Tuning scope:** Hyperparameters were tuned on `desync0` and `desync50` using tuning seed 100 (`runs_tune/`); `desync100` was not tuned separately.
+
+---
+
+## 👥 Meet the Team
+
+Meet the contributors:
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/FatimaAlli">
+        <img src="https://github.com/FatimaAlli.png?size=120" width="120px" alt="Fatima Ali" /><br />
+        <b>Fatima Ali</b><br />
+        @FatimaAlli
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/GhostByte101">
+        <img src="https://github.com/GhostByte101.png?size=120" width="120px" alt="Muhammad Abdullah" /><br />
+        <b>Muhammad Abdullah</b><br />
+        @GhostByte101
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/syedamaheenkazmi172">
+        <img src="https://github.com/syedamaheenkazmi172.png?size=120" width="120px" alt="Syeda Maheen Kazmi" /><br />
+        <b>Syeda Maheen Kazmi</b><br />
+        @syedamaheenkazmi172
+      </a>
+    </td>
+  </tr>
+</table>
