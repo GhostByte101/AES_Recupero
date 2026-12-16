@@ -1,0 +1,21 @@
+attack,desync,mode,ge_at_100,ge_at_1000,ge_at_10000,traces_to_ge0,run
+Extended template,0,fixed points,1.6,0.0,0.0,335,template_ext_desync0_seed0
+"Plain template (PCA+QDA), 10 components",0,fixed points,25.3,0.0,0.0,767,template_desync0_seed0_pca10
+"Plain template (PCA+QDA), 50 components",0,fixed points,28.0,0.0,0.0,1378,template_desync0_seed0_pca50
+Second-order CPA,0,fixed points,14.9,0.0,0.0,595,cpa2_desync0_seed0
+Extended template,50,fixed points,101.5,88.5,8.0,not recovered,template_ext_desync50_seed0
+Extended template,50,shift windows,136.1,151.7,183.0,not recovered,template_ext_desync50_seed0_win
+"Plain template (PCA+QDA), 10 components",50,fixed points,130.7,134.3,185.0,not recovered,template_desync50_seed0_pca10
+"Plain template (PCA+QDA), 10 components",50,shift windows,134.5,139.2,191.0,not recovered,template_desync50_seed0_pca10_win
+"Plain template (PCA+QDA), 50 components",50,fixed points,134.3,138.4,191.0,not recovered,template_desync50_seed0_pca50
+"Plain template (PCA+QDA), 50 components",50,shift windows,137.1,138.1,175.0,not recovered,template_desync50_seed0_pca50_win
+Second-order CPA,50,fixed points,127.9,143.3,196.0,not recovered,cpa2_desync50_seed0
+Second-order CPA,50,window search,138.4,150.9,167.0,not recovered,cpa2_desync50_seed0_search
+Extended template,100,fixed points,121.5,99.4,51.0,not recovered,template_ext_desync100_seed0
+Extended template,100,shift windows,129.7,139.7,168.0,not recovered,template_ext_desync100_seed0_win
+"Plain template (PCA+QDA), 10 components",100,fixed points,123.6,117.4,116.0,not recovered,template_desync100_seed0_pca10
+"Plain template (PCA+QDA), 10 components",100,shift windows,128.6,118.6,122.0,not recovered,template_desync100_seed0_pca10_win
+"Plain template (PCA+QDA), 50 components",100,fixed points,129.1,123.1,149.0,not recovered,template_desync100_seed0_pca50
+"Plain template (PCA+QDA), 50 components",100,shift windows,129.2,115.6,97.0,not recovered,template_desync100_seed0_pca50_win
+Second-order CPA,100,fixed points,137.6,107.0,70.0,not recovered,cpa2_desync100_seed0
+Second-order CPA,100,window search,128.7,150.9,197.0,not recovered,cpa2_desync100_seed0_search
