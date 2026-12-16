@@ -1,0 +1,26 @@
+{
+  "config": {
+    "file": "data\\ASCAD_desync100.h5",
+    "desync": 100,
+    "model": "cnn_improved",
+    "seed": 4,
+    "epochs": 100,
+    "batch": 200,
+    "lr": 1e-05,
+    "augment": "on",
+    "pool": "flatten",
+    "max_shift": 10,
+    "init": "keras",
+    "rms_alpha": 0.9,
+    "rms_eps": 1e-07,
+    "realign": "none",
+    "select": "ge",
+    "tag": "",
+    "save_ckpt": false,
+    "out": "runs"
+  },
+  "train_seconds": 1871.5667939186096,
+  "git": "80c432f65b1cf4ea965c032b01207b096c1faa10",
+  "machine": "DESKTOP-GRM7ONA",
+  "timestamp": "2026-12-15 07:49:03"
+}
